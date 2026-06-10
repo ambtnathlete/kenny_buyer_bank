@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Bank — Fight Conditioning</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #fff; color: #111; line-height: 1.6; }
+  .page { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .page-header { border-bottom: 1px solid #e5e5e5; padding-bottom: 1.5rem; margin-bottom: 0; }
+  .page-title { font-size: 22px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .page-sub { font-size: 13px; color: #888; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 1rem 0; border-bottom: 1px solid #e5e5e5; margin-bottom: 0; position: sticky; top: 0; background: #fff; z-index: 10; }
+  .nav-btn { font-size: 12px; color: #666; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; transition: all 0.12s; font-family: inherit; }
+  .nav-btn:hover { background: #ebebeb; color: #111; }
+  .nav-btn.active { background: #111; color: #fff; border-color: #111; }
+  .section { display: none; padding: 2rem 0; }
+  .section.visible { display: block; }
+  .section-title { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 1.5rem; }
+  .prospect-block { margin-bottom: 2rem; }
+  .prospect-block:last-child { margin-bottom: 0; }
+  .prospect-label { font-size: 11px; font-weight: 600; color: #999; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .prospect-label::after { content: ''; flex: 1; height: 1px; background: #e5e5e5; }
+  .quote { border-left: 2px solid #d0d0d0; padding: 0.5rem 0 0.5rem 1rem; margin-bottom: 0.6rem; font-size: 14px; line-height: 1.7; color: #222; font-style: italic; }
+  .quote:last-child { margin-bottom: 0; }
+  .item { font-size: 14px; line-height: 1.65; color: #333; padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+  .item::before { content: '—'; position: absolute; left: 0; color: #aaa; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .summary-card { background: #f8f8f8; border-radius: 8px; padding: 14px 16px; border: 1px solid #eeeeee; }
+  .summary-card .label { font-size: 11px; color: #888; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 5px; }
+  .summary-card .value { font-size: 13px; color: #222; line-height: 1.5; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .tag { font-size: 12px; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 3px 10px; color: #666; }
+  .callout { margin-top: 1.5rem; padding: 12px 16px; background: #f8f8f8; border-radius: 8px; font-size: 13px; color: #666; border: 1px solid #eeeeee; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="page-title">Buyer Bank — Fight Conditioning</div>
+    <div class="page-sub">6 sales call transcripts · verbatim quote repository for marketing</div>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="nav-btn active" onclick="show('summary')">Summary</button>
+    <button class="nav-btn" onclick="show('desire')">Primary Desire</button>
+    <button class="nav-btn" onclick="show('pain')">Pain Points</button>
+    <button class="nav-btn" onclick="show('objections')">Objections</button>
+    <button class="nav-btn" onclick="show('criteria')">Buying Criteria</button>
+    <button class="nav-btn" onclick="show('trigger')">Trigger Event</button>
+    <button class="nav-btn" onclick="show('alternatives')">Alternatives</button>
+    <button class="nav-btn" onclick="show('pricing')">Pricing Sensitivity</button>
+    <button class="nav-btn" onclick="show('dynamics')">Decision Dynamics</button>
+    <button class="nav-btn" onclick="show('quotes')">Top Quotes</button>
+    <button class="nav-btn" onclick="show('angles')">Marketing Angles</button>
+    <button class="nav-btn" onclick="show('tried')">What They've Tried</button>
+    <button class="nav-btn" onclick="show('flaw')">The Flaw</button>
+    <button class="nav-btn" onclick="show('frustration')">Frustration</button>
+    <button class="nav-btn" onclick="show('consequence')">Consequence</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section visible" id="section-summary">
+    <div class="section-title">Summary</div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="label">Dylan D.</div><div class="value">33, high school PE teacher, California. S&C background (baseball/football). Back in MMA after 5-yr gap. 3 kids, school finishing in 2 weeks. First amateur fight pending.</div></div>
+      <div class="summary-card"><div class="label">Tommy</div><div class="value">Fighter, Virginia. 7 fights (4 kickboxing, 3 MMA). Home gym + Lux Boxing. Healthcare worker caring for grandmother. Kickboxing primary focus. Closed on call.</div></div>
+      <div class="summary-card"><div class="label">Edwin</div><div class="value">41, Hong Kong-based property investor. 20 years in martial arts. Trains Muay Thai + BJJ 2x/week each. In-house match end of June. Wants to train into old age.</div></div>
+      <div class="summary-card"><div class="label">David</div><div class="value">Power wrestler, 3 amateur MMA fights. Works Aldi mornings + coaches kids jiu-jitsu. No S&C at all. Wants to open a gym and coach youth. Bulged disc history.</div></div>
+      <div class="summary-card"><div class="label">Jaden</div><div class="value">21, Florida. 6 fights in 9 months (striking). MMA debut pending. Track/football background. Night shift job + trains 2x/day. Natural athlete, no structured S&C.</div></div>
+      <div class="summary-card"><div class="label">UK Fighter</div><div class="value">21, UK apprentice electrician. Fighting since age 9. MMA debut 7 weeks out. Lost title-shot kickboxing fight in final 3 seconds due to gassing. Burning motivation.</div></div>
+    </div>
+    <div class="tag-row">
+      <span class="tag">All solo decision makers</span>
+      <span class="tag">5 of 6 closed on the call</span>
+      <span class="tag">Avg age: mid-20s to early 40s</span>
+      <span class="tag">Mix of amateurs + recreational</span>
+      <span class="tag">All found via Instagram / YouTube</span>
+    </div>
+  </div>
+
+  <!-- PRIMARY DESIRE -->
+  <div class="section" id="section-desire">
+    <div class="section-title">Primary Desire</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="quote">"I want to get the most out of my body while I can... 10 years from now, like the book's going to be closed."</div>
+      <div class="quote">"I feel like if my gas tank is where it needs to be, then I'll be able to get away with still improving my technique."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="quote">"This is the last thing from making me go to the pros. And when I go to the pros, it's not going to be fights. It's going to be domination. I feel like this is the last thing from making me simply above everyone else."</div>
+      <div class="quote">"I just want to keep growing as a martial artist and become the best fighter I can be."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="quote">"I just want to have a enough body conditioning for either three round or five minutes MMA or a five round, three minutes Muay Thai — then I will be happy."</div>
+      <div class="quote">"I want to train until I'm old."</div>
+      <div class="quote">"I also want to learn how to train."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="quote">"I want to be official. I don't want to be a guy who opens up a gym. I want to be a coach."</div>
+      <div class="quote">"I want to have the resume because I feel like a lot of times some gym owners open up gyms and they put up all this information but you can't fact-check it."</div>
+      <div class="quote">"I want to be able to help kids with their skills and with their confidence because confidence comes through how safe you feel within yourself."</div>
+      <div class="quote">"If I ever have the chance to help somebody who isn't in the right financial spot, I'll give them the chance too because I was there one time."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="quote">"I want to do it at a high level, like a high enough level to where I'm making a lot of money where I can live like an athlete."</div>
+      <div class="quote">"I like to live where I can wake up and do what I want to do and knowing what I'm getting paid for is what I control."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="quote">"I want to put on a dominant performance that I know I can. I thrive to do really well."</div>
+      <div class="quote">"I want to be at the same level as these guys, if not better than these guys."</div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <div class="section" id="section-pain">
+    <div class="section-title">Pain Points</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D. — Physical fatigue + guesswork</div>
+      <div class="quote">"When I start to get fatigued, my feet start to feel heavy. My quads are gassing out. They're burning."</div>
+      <div class="quote">"I feel like right now I'm just kind of doing a lot of guess work... I feel like I'm just throwing darts at a dart board a little bit."</div>
+      <div class="quote">"You run 5 miles in under 40 minutes. Cool. What does that have to do with fighting in a cage for three three-minute rounds?"</div>
+      <div class="quote">"I'm a little older now and so it's like I'm kind of up against the clock."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy — Output limiting + fear of gassing</div>
+      <div class="quote">"My main issue is when I'm in kickboxing, I only throw 50% in combinations. The first three four punches are 40-50% and the last one will be 100. But I can never throw a full 100% combination cuz I simply will not have gas for the later rounds."</div>
+      <div class="quote">"As soon as we go to the ground, I kind of just stall and lay there because I know the transitions take a lot of stamina and I fear gassing out. So I limit myself."</div>
+      <div class="quote">"I could see everything and I knew what I needed to do, but my body — the arms were heavy, the legs were heavy, my body simply just couldn't go at that level."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin — Cascading fatigue + unpredictability</div>
+      <div class="quote">"First, my shoulder — and once my shoulder get fatigue, then my legs doesn't want to move. I feel like the shoulder and my leg is connected. Either one side is tired and then the other side doesn't want to — I couldn't do any explosive stuff."</div>
+      <div class="quote">"Whenever I spend more time on the mat, I feel harder in the ring. If I train three, four days in a row on the mat and then I go back to the ring, my shoulder, my body just feel like getting tired really quick."</div>
+      <div class="quote">"Sometimes I was really sharp in the five round sparring with my coach but after that the next week I feel sloppy again."</div>
+      <div class="quote">"Between the day, I have no idea what I should do. I don't want to get too tired and I can't perform on Thursday. But if I don't train, I feel guilty."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David — Cardio limits skill expression</div>
+      <div class="quote">"What I'm not confident in is my cardio. That's always in the back of my mind before a fight."</div>
+      <div class="quote">"Once I know I'm tired, I'm just shooting. Going back to what I know because that's where I'm comfortable at."</div>
+      <div class="quote">"I knew I was losing some rounds that I knew I shouldn't be losing because of cardio."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden — No structure, misapplied base</div>
+      <div class="quote">"When it comes to rotating for punching power and that stuff, I'm a little bit not in the loop."</div>
+      <div class="quote">"I have a bunch of notes that I have a bunch of like notes that I go to to look at my workouts and stuff."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter — Mental burden + holding back</div>
+      <div class="quote">"I'm good for one round and then at the end of the round I feel like it's kind of a mental thing where I'm just pushing myself through."</div>
+      <div class="quote">"When you have that thought in your mind like you think you're gonna gas out, you hold back a little bit because you think you're gonna gas out and then you don't put on the performance you know you can."</div>
+      <div class="quote">"The main thing I think about, I'm not even going to lie to you — I don't want to gas out. I don't want to gas out. I don't want to gas out. That's like the main thing I think about on fight days."</div>
+      <div class="quote">"Even when you win a fight, you still think, 'Ah, I could have done this, I could have done that.' And then you kind of take that win, kind of look at it in a bit of a disappointing way because you know that you're better than that."</div>
+    </div>
+  </div>
+
+  <!-- OBJECTIONS -->
+  <div class="section" id="section-objections">
+    <div class="section-title">Objections</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D. — Spousal approval</div>
+      <div class="quote">"I always got to talk through that stuff with her first... I just need to check with her first on that."</div>
+      <div class="quote">"If it was just me going solo, I'd be good to go."</div>
+      <div class="item">No program objection. Only friction was spousal sign-off. Wife was literally in the car during the call.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy — Payday timing only</div>
+      <div class="quote">"I could definitely pay it, but I get paid Thursdays. I would only be able to pay it Thursday cuz that's when I get my money."</div>
+      <div class="item">Resolved via $100 deposit on call. Zero program resistance throughout.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin — None</div>
+      <div class="item">Zero friction on price, program, or philosophy. Chose monthly, paid on call.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David — Cash flow + baby shower</div>
+      <div class="quote">"I could do half. It has to be on Friday. I got a lot going on right now. I got a baby shower next week. I'm having a daughter."</div>
+      <div class="item">Preferred lump sum once explained. Split payment resolved it.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden — Bi-weekly pay cycle</div>
+      <div class="quote">"The everything up front, but I'd have to wait for like two, three weeks before starting because I get paid every two weeks."</div>
+      <div class="item">Preferred lump sum once offered. Split payment closed it.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter — Savings transfer delay</div>
+      <div class="quote">"I just won't be able to make a first payment today. It'd have to be Wednesday because I have the money in my savings account but I can't take it out — it takes three working days."</div>
+      <div class="quote">"I really appreciate you letting me do it Wednesday as well because I am genuinely very serious about it. I'm just willing to sacrifice what I do have to invest into me."</div>
+      <div class="item">Onboarded same call. Payment link left open for Wednesday.</div>
+    </div>
+    <div class="callout">Pattern: Zero price objections across all 6 calls. All friction was logistical timing. The decision was made before the call.</div>
+  </div>
+
+  <!-- BUYING CRITERIA -->
+  <div class="section" id="section-criteria">
+    <div class="section-title">Buying Criteria</div>
+    <div class="item">Fight-specific programming — not generic fitness or sport-general S&C</div>
+    <div class="item">Individualized to the athlete, not a cookie-cutter template</div>
+    <div class="item">Structured — eliminates guesswork completely</div>
+    <div class="item">Efficient — works around tight schedules (jobs, kids, two-a-days)</div>
+    <div class="item">Doesn't compromise skill training sessions</div>
+    <div class="item">Credible — real fighters, verified results, traceable proof</div>
+    <div class="item">Depth of explanation — understanding the "why" behind training decisions</div>
+    <div class="item">Longevity — keeps the body training for years, not burning out</div>
+    <div class="item">RPE-based / adaptable — accounts for unpredictable fight camp demands</div>
+    <div class="prospect-block" style="margin-top:1.5rem;">
+      <div class="prospect-label">In their own words</div>
+      <div class="quote">"Just seeing the detail in your YouTube video on the different energy systems and kind of how you program that and the examples you're using. I'm like, 'Okay, this guy seems like he knows what he's talking about.'" — Dylan D.</div>
+      <div class="quote">"I've followed you for about a good year. What you say has the evidence back behind it. You don't try push the fighter to properly fatigue in your sessions. It's actually science-based work." — UK Fighter</div>
+      <div class="quote">"It's just the missing piece." — Tommy</div>
+    </div>
+  </div>
+
+  <!-- TRIGGER EVENT -->
+  <div class="section" id="section-trigger">
+    <div class="section-title">Trigger Event</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D. — YouTube energy systems video</div>
+      <div class="quote">"I saw a video of yours pop up on my feed. Then you sent me that YouTube video on the different energy systems. I like the breakdown of the different energy systems and the detail on it."</div>
+      <div class="quote">"When I saw [the UFC PI trip] I'm like, 'Oh man, I want to be there a year from now.'"</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy — Instagram feed recognition</div>
+      <div class="quote">"I was really blessed to come across your page cuz when I saw your page, I saw exactly what I've been missing."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin — "Train smarter not harder" content + turning 41</div>
+      <div class="quote">"I saw your Instagram post and the way you approach the training is smart actually because I want to train smarter instead of harder because I think I do a lot of stuff already but I'm still not getting what I really want."</div>
+      <div class="quote">"When I hit my 40s, I feel like I got to change my way of training because my old way of training is just what you said in the video. I thought the harder I train, the better I am. And I was — but I don't think so actually."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David — Cardio costing rounds, recognized after fight 2</div>
+      <div class="quote">"It started after my second fight. I wasn't really feeling comfortable with my cardio."</div>
+      <div class="quote">"I knew I was losing some rounds that I knew I shouldn't be losing because of cardio."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden — Algorithm + proactive investment</div>
+      <div class="quote">"Maybe like a couple months probably for me. I didn't really look into it like into actually doing it till recently."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter — Title-shot fight lost in final 3 seconds</div>
+      <div class="quote">"I were up two rounds and then I ended up getting TKO'd in the last like 3 seconds of the round and it was all to do with conditioning cuz I were just completely gassed."</div>
+      <div class="quote">"That's it. That's it. I need to get myself a strength and conditioning coach."</div>
+      <div class="quote">"My jiu-jitsu coach used to be in the UFC called Danny Mitchell... obviously getting coached by them — they say you need to get a strength and conditioning coach."</div>
+    </div>
+  </div>
+
+  <!-- ALTERNATIVES -->
+  <div class="section" id="section-alternatives">
+    <div class="section-title">Alternatives Considered</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="item">Fight Science Collective — came across their page but chose Kenny after watching deeper YouTube content</div>
+      <div class="item">Self-programming — his active approach, identified as the problem</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="item">None. Old-school treadmill running was the only prior method.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="item">None. Self-programming (repeating same workouts) was the only approach.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="item">None. Skills-only training — no S&C program of any kind.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="item">None. YouTube + personal notes were the only prior resource.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="item">None. Deliberate, researched choice — followed Kenny for ~1 year before booking.</div>
+      <div class="quote">"That's why I've wanted to pick you because what you say has the evidence back behind it."</div>
+    </div>
+    <div class="callout">Pattern: 5 of 6 had zero alternatives considered. 0 were cross-shopping at time of call. The decision was already made — the call was confirmation, not evaluation.</div>
+  </div>
+
+  <!-- PRICING SENSITIVITY -->
+  <div class="section" id="section-pricing">
+    <div class="section-title">Pricing Sensitivity</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D. — Preferred lump sum, California COL pressure</div>
+      <div class="quote">"If she's cool with it, I'd rather just do the one payment and kind of be done with it."</div>
+      <div class="quote">"We got it's expensive. I don't know what region of the country you're in, but I'm in California. And it's just expensive out here."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy — Monthly due to cash flow; no price resistance</div>
+      <div class="item">Chose monthly. No stated objection to program price. Only timing friction (payday Thursday).</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin — Monthly, zero resistance</div>
+      <div class="item">Asked for clarification ("is that 250?") then said "month to month" without hesitation.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David — Preferred lump sum, needed split</div>
+      <div class="quote">"Yeah, it does sound like the better option." (re: $1,197)</div>
+      <div class="item">Baby shower + cash flow caused timing issue. Split payment resolved it immediately.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden — Preferred lump sum, needed split</div>
+      <div class="quote">"The everything up front — but I'd have to wait for like two, three weeks."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter — Monthly, willing to sacrifice</div>
+      <div class="quote">"It's a lot of money, but it's an investment worth doing."</div>
+      <div class="quote">"I don't earn a lot. I'm just willing to sacrifice what I do have to invest in myself. I don't mind sacrificing the money that I do have to invest into me."</div>
+    </div>
+    <div class="callout">Pattern: Zero objections to price itself across all 6 calls. All friction was logistical (timing, account transfers, spousal conversation). 3 of 6 preferred lump sum once offered.</div>
+  </div>
+
+  <!-- DECISION DYNAMICS -->
+  <div class="section" id="section-dynamics">
+    <div class="section-title">Decision Dynamics</div>
+    <div class="item">5 of 6: solo decision maker, no approval needed</div>
+    <div class="item">1 of 6 (Dylan D.): spousal approval required — already emotionally sold himself</div>
+    <div class="item">5 of 6: closed on the call (deposit or first payment)</div>
+    <div class="item">1 of 6 (Dylan D.): pending spousal conversation, expected next day</div>
+    <div class="item">All 6: came in pre-sold on the concept; call was confirmation not persuasion</div>
+    <div class="item">All 6: had followed Kenny's content for weeks to a year before booking</div>
+    <div class="item">Payment friction pattern: cash flow timing only — resolved every time via deposit or split payment</div>
+    <div class="prospect-block" style="margin-top:1.5rem;">
+      <div class="prospect-label">In their own words</div>
+      <div class="quote">"If it was just me going solo, I'd be good to go." — Dylan D.</div>
+      <div class="quote">"I know the potential I could have. I just also know what's holding me back." — Dylan D.</div>
+      <div class="quote">"Yeah, me too. I'm excited for the training, man." — David</div>
+      <div class="quote">"Something that I'm super excited about." — Dylan D.</div>
+    </div>
+  </div>
+
+  <!-- TOP QUOTES -->
+  <div class="section" id="section-quotes">
+    <div class="section-title">Top Quotes — Verbatim</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="quote">"I feel like right now I'm just kind of doing a lot of guess work... I feel like I'm just throwing darts at a dart board a little bit."</div>
+      <div class="quote">"You run 5 miles in under 40 minutes. Cool. What does that have to do with fighting in a cage for three three-minute rounds?"</div>
+      <div class="quote">"When I start to get fatigued, my feet start to feel heavy. My quads are gassing out. They're burning."</div>
+      <div class="quote">"I'm a little older now and so it's like I'm kind of up against the clock."</div>
+      <div class="quote">"I want to get the most out of my body while I can... 10 years from now, like the book's going to be closed."</div>
+      <div class="quote">"I know the potential I could have. I just also know what's holding me back."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="quote">"I simply know that conditioning is my weakness. And I was really blessed to come across your page cuz when I saw your page, I saw exactly what I've been missing."</div>
+      <div class="quote">"I only throw 50% in combinations. The first three four punches are 40-50% and the last one will be 100. But I can never throw a full 100% combination cuz I simply will not have gas for the later rounds."</div>
+      <div class="quote">"I could see everything and I knew what I needed to do, but my body — the arms were heavy, the legs were heavy, my body simply just couldn't go at that level."</div>
+      <div class="quote">"This is the last thing from making me go to the pros. And when I go to the pros, it's not going to be fights. It's going to be domination."</div>
+      <div class="quote">"It's just the missing piece."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="quote">"I want to train smarter instead of harder because I think I do a lot of stuff already but I'm still not getting what I really want."</div>
+      <div class="quote">"I need a standard, like a ruler — I want to know what my standard is right now."</div>
+      <div class="quote">"The shoulder and my leg is connected. Either one side is tired and then the other side doesn't want to move."</div>
+      <div class="quote">"I don't know what I did right. I don't know what I did wrong. That's the problem."</div>
+      <div class="quote">"Between the day, I have no idea what I should do. I don't want to get too tired and I can't perform on Thursday. But if I don't train, I feel guilty."</div>
+      <div class="quote">"I want to train until I'm old."</div>
+      <div class="quote">"That pressure can just kill your passions."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="quote">"What I'm not confident in is my cardio. That's always in the back of my mind before a fight."</div>
+      <div class="quote">"I don't think anybody would be able to beat me if I had the cardio I need. I'm really confident in my skills and my heart. What I'm not confident in is my cardio."</div>
+      <div class="quote">"Once I know I'm tired, I'm just shooting. Going back to what I know because that's where I'm comfortable at."</div>
+      <div class="quote">"I want to be official. I don't want to be a guy who opens up a gym. I want to be a coach."</div>
+      <div class="quote">"I want to have the resume because I feel like a lot of times some gym owners open up gyms and they put up all this information but you can't fact-check it."</div>
+      <div class="quote">"Confidence comes through how safe you feel within yourself."</div>
+      <div class="quote">"If I ever have the chance to help somebody who isn't in the right financial spot, I'll give them the chance too because I was there one time."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="quote">"I want to do it at a high level, like a high enough level to where I'm making a lot of money where I can live like an athlete."</div>
+      <div class="quote">"I can't stand clocking in. Like if I don't show up to a fight I still get paid for showing up. That's just the difference."</div>
+      <div class="quote">"I watch their fights, they're gassed out of breath and they're holding the belt for so long. I would just run through these guys if we get to the third round."</div>
+      <div class="quote">"The punches might look like first round punches in the third round — just because I have that base already, we can get into the stuff that makes stuff like that work."</div>
+      <div class="quote">"I'm just 21. I'm just trying to do something to be a professional at something."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="quote">"I don't want to gas out. I don't want to gas out. I don't want to gas out. That's like the main thing I think about on fight days."</div>
+      <div class="quote">"I were up two rounds and then I ended up getting TKO'd in the last like 3 seconds of the round and it was all to do with conditioning cuz I were just completely gassed."</div>
+      <div class="quote">"Now this guy who I know that I could have beat and still can beat is now won the title. It gives me a burning fire."</div>
+      <div class="quote">"Even when you win a fight, you look at it in a bit of a disappointing way because you know you're better than that but you've been held back."</div>
+      <div class="quote">"I know this is the thing holding me back."</div>
+      <div class="quote">"It's pure confidence — the pure fact of like I can perform now. I don't need to worry about holding back. I can throw the kitchen sink and everything else at him."</div>
+      <div class="quote">"I've followed you for about a good year. What you say has the evidence back behind it. It's actually science-based work."</div>
+      <div class="quote">"I don't earn a lot. I'm just willing to sacrifice what I do have to invest in myself."</div>
+    </div>
+  </div>
+
+  <!-- MARKETING ANGLES -->
+  <div class="section" id="section-angles">
+    <div class="section-title">Marketing Angles</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Cross-prospect angles — appeared in multiple transcripts</div>
+      <div class="item">The guesswork angle — fighters with S&C backgrounds still throwing darts without fight-specific structure</div>
+      <div class="item">Cardio that doesn't transfer — running times, rep ranges, general fitness ≠ fight conditioning</div>
+      <div class="item">Pre-fight mental loop — "I don't want to gas out" dominating fight-day headspace before the bell rings</div>
+      <div class="item">You know what to do, your body won't do it — mind-body gap in later rounds</div>
+      <div class="item">Holding back during fights — self-limiting output to survive rounds; fixing conditioning unlocks full skill expression</div>
+      <div class="item">Old school is being left behind — gym mates with S&C coaches visibly pulling ahead in wrestling exchanges</div>
+      <div class="item">Hard training killing the passion — overtraining → injury → forced layoff → losing motivation to return</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Segment-specific angles</div>
+      <div class="item">The clock is ticking (30s fighters) — finite window to compete; urgency without fear-mongering</div>
+      <div class="item">Belt holders gassing out — local champs who shouldn't have that belt; "I'd run through these guys in round 3"</div>
+      <div class="item">Train smarter not harder (40+ recreational) — resonates with fighters who've been working hard with no results</div>
+      <div class="item">Longevity framing — training for life, not a season; "train until I'm old"</div>
+      <div class="item">The hollow win — winning but knowing you underperformed; conditioning fear stealing the satisfaction</div>
+      <div class="item">The resume is the product (aspiring coaches) — fight record as coaching credential, not just personal achievement</div>
+      <div class="item">Gas tank as the missing piece — skill, IQ, heart already there; conditioning is the one unlocked door</div>
+      <div class="item">The guilt loop — training hard enough to stay consistent but not so hard you can't perform</div>
+      <div class="item">Twice-a-day without breaking down — how to train more without recovering less</div>
+    </div>
+  </div>
+
+  <!-- WHAT THEY'VE TRIED -->
+  <div class="section" id="section-tried">
+    <div class="section-title">What They've Tried in the Past</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="item">Distance running (5 miles under 40 min per jiu-jitsu coach's instruction)</div>
+      <div class="item">Velocity-based lifting (~75 m/s lower body)</div>
+      <div class="item">Plyometrics: depth jumps, weighted pogos, hurdle jumps, broad jumps</div>
+      <div class="item">Pin squats for joint angle specificity</div>
+      <div class="item">Cleans at 1.0–1.3 m/s + sprints (10 flying 10s + 10 × 30-yard sprints)</div>
+      <div class="quote">"I feel like I'm just throwing darts at a dart board a little bit."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="item">Treadmill running only ("old school just my running on the treadmill")</div>
+      <div class="item">Began self-implementing aerobic work from Kenny's YouTube — chose aerobic first by intuition</div>
+      <div class="quote">"At first I was just doing this the old school just my running on the treadmill, but then I started watching your YouTube videos. So I started to do the aerobic... because I felt like that one would be more useful to learn first."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="item">High-volume hard training (default approach for 20 years)</div>
+      <div class="item">Continued repeating same workouts between Muay Thai sessions with no structured plan</div>
+      <div class="item">Increased shoulder-specific training to address shoulder endurance issue</div>
+      <div class="item">More cardio + less food to lose weight — not working</div>
+      <div class="quote">"When you can't come up with something really efficient you just train the old way. You just avoid using your brain. I just keep going because I just save time on thinking."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="item">Exclusively skill training — no S&C program of any kind</div>
+      <div class="quote">"I don't really work out much. I just trained."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="item">Self-sourced workouts from YouTube and personal notes</div>
+      <div class="item">Applied track/football S&C knowledge to MMA (band pulls, trap bar, aerobic + alactic work)</div>
+      <div class="item">Structured Mon/Wed/Fri lifting until night job disrupted schedule</div>
+      <div class="quote">"I do aerobic workouts, alactic sometimes, just stuff I can find. I have a bunch of notes I go to."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="item">Running, pad work, standard training sessions — no structured conditioning component</div>
+      <div class="quote">"I just had that same thing in my mind where you go on a jog and you go on a run and you stay relatively in shape and you hit pads really hard and I thought that were it."</div>
+    </div>
+  </div>
+
+  <!-- THE FLAW -->
+  <div class="section" id="section-flaw">
+    <div class="section-title">The Flaw in What They've Tried</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="item">No integrating framework. Individual tools applied without periodized, fight-specific structure. Knows the components, doesn't know how they connect or why they're ordered.</div>
+      <div class="quote">"It's not bad but it's just not fight training."</div>
+      <div class="quote">"Why not 42 [minutes]? Like it's just — it's not fight training."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="item">Running without energy system specificity. YouTube self-implementation without sequencing, integration, or context. Guessing at priority without a framework.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="item">More volume with no fight-specific structure or periodization. When something didn't work, the response was to do more of it. No way to know what worked or didn't.</div>
+      <div class="quote">"I don't know what I did right. I don't know what I did wrong. That's the problem."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="item">Skills-only training doesn't build fight-specific conditioning systems. His workaround — shooting blind takedowns to recover — telegraphs his gas tank to opponents and limits offensive diversity.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="item">Applying track/sprint physiology to MMA without understanding the differences. No periodization, no fight-specific application, no sequencing.</div>
+      <div class="quote">"My base knowledge of S&C is track and football. When it comes to rotating for punching power and that stuff, I'm a little bit not in the loop."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="item">Running and pad work develop aerobic base and sport skill respectively — but neither builds fight-specific energy system capacity or wrestling gas tank. One good conditioning performance happened with zero structured prep — can't reproduce it.</div>
+      <div class="quote">"I don't actually know where it come from. I honestly don't know how that happened."</div>
+      <div class="item">The inability to explain a good result is as damaging as the bad ones — no system means no control.</div>
+    </div>
+  </div>
+
+  <!-- FRUSTRATION -->
+  <div class="section" id="section-frustration">
+    <div class="section-title">Their Frustration</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D. — Knowledgeable but not effective</div>
+      <div class="quote">"I love to sprint. My speed was like a strength of mine when I was an athlete. And so I love doing it... but I feel like it's not fight training."</div>
+      <div class="quote">"I feel like I'm honestly guessing a little bit right now."</div>
+      <div class="quote">"I know the potential I could have. I just also know what's holding me back."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy — Performing below capability</div>
+      <div class="quote">"I simply will not have gas for the later rounds."</div>
+      <div class="quote">"I limit myself."</div>
+      <div class="quote">"I saw exactly what I've been missing."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin — Inconsistency with no explanation</div>
+      <div class="quote">"The condition keep going like this. It's really frustrating me. It's really even worse than just being bad because I don't know what I did right and I don't know what I did wrong."</div>
+      <div class="quote">"I just keep doing things. I keep repeating my training."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David — Skill level not reflected in outcomes</div>
+      <div class="quote">"I knew I was losing some rounds that I knew I shouldn't be losing because of cardio."</div>
+      <div class="quote">"I don't think anybody would be able to beat me if I had the cardio I need."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden — Watching worse-conditioned fighters hold belts</div>
+      <div class="quote">"I watch their fights, they're gassed out of breath and they're holding the belt for so long. It wouldn't it just it doesn't look right. Like it looks like I would just run through these guys if we get to the third round."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter — Wins feel like losses, losses are devastating</div>
+      <div class="quote">"Even when you win a fight, you still think, 'Ah, I could have done this, I could have done that.' And then you kind of take that win, kind of look at it in a bit of a disappointing way because you know that you're better than that, but you've been held back."</div>
+      <div class="quote">"Now this guy who I know that I could have beat and still can beat is now won the title. It just gives me like a burning fire."</div>
+      <div class="quote">"I know I can beat you and that is the only thing that let me down."</div>
+    </div>
+  </div>
+
+  <!-- CONSEQUENCE -->
+  <div class="section" id="section-consequence">
+    <div class="section-title">Consequence / Cost of Not Fixing This Issue</div>
+    <div class="prospect-block">
+      <div class="prospect-label">Dylan D.</div>
+      <div class="quote">"I want to get the most out of my body while I can... 10 years from now, like the book's going to be closed."</div>
+      <div class="quote">"Part of me wants to just try and get the most out of myself while I can."</div>
+      <div class="item">Secondary: continues under-developing at the gym because he gases before getting quality rounds — "My boxing coach will give me a couple rounds on the pads, but the pro guys are the guys that eat up most of the rounds."</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Tommy</div>
+      <div class="quote">"This is the last thing from making me go to the pros."</div>
+      <div class="item">Never reaches the pros. Ceiling of his career stays defined by his gas tank, not his skill or fight IQ.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Edwin</div>
+      <div class="quote">"That pressure can just kill your passions."</div>
+      <div class="quote">"I won't enjoy working out. I won't fight again."</div>
+      <div class="quote">"I want to train until I'm old." — implied inverse: without fixing this, he won't.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">David</div>
+      <div class="quote">"I want to be official. I don't want to be a gym owner. I want to be a coach."</div>
+      <div class="item">The resume never gets built. The gym never opens. The kids he wants to coach never get a real coach. The cycle he wants to break for other kids — not having access because of finances — perpetuates.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">Jaden</div>
+      <div class="quote">"I feel like if the strength and conditioning part just gets even better than it is now, it would be a lot better because we can get into the stuff a pro would do."</div>
+      <div class="quote">"I want to go professional in the end and I want to make a lot of money. Wherever the money is."</div>
+      <div class="item">Gets to higher competition levels without a proper foundation, hits a wall when opponents are actually fit, loses fights his skill should have won.</div>
+    </div>
+    <div class="prospect-block">
+      <div class="prospect-label">UK Fighter</div>
+      <div class="quote">"If I won that fight I would have got a title shot in kickboxing."</div>
+      <div class="quote">"I want to make this well my life pretty much. I don't mind sacrificing the money that I do have to invest into me."</div>
+      <div class="item">Goes into MMA debut in 7 weeks with the same conditioning fear that cost him a title shot. The guy who beat him keeps climbing while he stays stuck.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('visible'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+  var sec = document.getElementById('section-' + id);
+  if (sec) sec.classList.add('visible');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
